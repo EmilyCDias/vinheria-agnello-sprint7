@@ -1,13 +1,20 @@
-from flask import Flask, jsonify
 import requests
+from flask import Flask, jsonify
 
 app = Flask(__name__)
+
+API_KEY = "123456"
 
 @app.route("/pedido")
 def criar_pedido():
 
+    headers = {
+        "Authorization": API_KEY
+    }
+
     resposta = requests.get(
-        "http://127.0.0.1:5001/estoque"
+        "http://estoque:5001/estoque",
+        headers=headers
     )
 
     estoque = resposta.json()
@@ -19,4 +26,4 @@ def criar_pedido():
     })
 
 if __name__ == "__main__":
-    app.run(port=5000)
+    app.run(host="0.0.0.0", port=5000)
